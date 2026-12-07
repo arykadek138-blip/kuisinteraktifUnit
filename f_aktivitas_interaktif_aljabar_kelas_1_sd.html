@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F. Aktivitas Interaktif - E-Modul Aljabar Kelas 1 SD/MI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Tipografi ceria dan jelas untuk siswa Kelas 1 SD/MI */
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #FFF7ED;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Motif latar titik hangat */
+    .bg-warm-dots {
+      background-color: #FFF7ED;
+      background-image: radial-gradient(#FDBA74 1.6px, transparent 1.6px);
+      background-size: 24px 24px;
+    }
+
+    /* Efek tombol timbul ramah sentuhan */
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 0 rgba(15, 23, 42, 0.2) !important;
+    }
+
+    /* Gaya kancing jahit interaktif */
+    .button-piece {
+      position: relative;
+      transition: transform 0.16s cubic-bezier(0.34, 1.5, 0.64, 1), opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .button-piece:hover {
+      transform: scale(1.07);
+    }
+
+    .button-piece.crossed {
+      opacity: 0.52;
+      filter: grayscale(35%);
+      transform: scale(0.95);
+    }
+
+    /* Garis silang merah saat kancing dicoret/diambil */
+    .button-piece.crossed::before,
+    .button-piece.crossed::after {
+      content: '';
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 50%;
+      height: 4px;
+      border-radius: 999px;
+      background-color: #DC2626;
+      box-shadow: 0 0 0 1.5px #FFFFFF;
+    }
+
+    .button-piece.crossed::before {
+      transform: translateY(-50%) rotate(42deg);
+    }
+
+    .button-piece.crossed::after {
+      transform: translateY(-50%) rotate(-42deg);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop-in {
+      animation: popIn 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-warm-dots min-h-screen flex flex-col">
+
+  <!-- Header Khusus Bagian F. Aktivitas Interaktif -->
+  <header class="w-full bg-white/95 backdrop-blur border-b-4 border-orange-400 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 w-full lg:w-auto">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 text-white flex items-center justify-center font-display text-xl font-bold shadow-md border-2 border-orange-200 shrink-0">
+          F
+        </div>
+        <div>
+          <div class="inline-flex flex-wrap items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-orange-100 text-orange-800 border border-orange-300">
+            <span>E-Modul Aljabar • Kelas I SD/MI</span>
+            <span>•</span>
+            <span>Halaman 29</span>
+          </div>
+          <h1 class="font-display text-xl sm:text-2xl font-bold text-slate-800 leading-tight">
+            F. Aktivitas Interaktif: <span class="text-orange-600">Coret Hitung &amp; Keluarga Bilangan</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- Tombol Pergantian Aktivitas 1 dan Aktivitas 2 -->
+      <nav class="grid grid-cols-2 gap-2.5 w-full lg:w-auto" aria-label="Pilih Aktivitas Interaktif">
+        <button
+          id="navAct1"
+          type="button"
+          onclick="selectActivity(1)"
+          class="btn-3d px-3 sm:px-5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-center border-2 bg-orange-500 text-white border-orange-700 shadow-[0_4px_0_0_#9A3412]"
+        >
+          <span class="block text-[10px] font-sans font-extrabold uppercase tracking-wider opacity-90">Aktivitas 1</span>
+          <span>✂️ Coret dan Hitung</span>
+        </button>
+
+        <button
+          id="navAct2"
+          type="button"
+          onclick="selectActivity(2)"
+          class="btn-3d px-3 sm:px-5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-center border-2 bg-white text-slate-700 hover:bg-orange-50 border-orange-300 shadow-[0_4px_0_0_#FDBA74]"
+        >
+          <span class="block text-[10px] font-sans font-extrabold uppercase tracking-wider text-orange-700">Aktivitas 2</span>
+          <span>👨‍👩‍👧 Keluarga Bilangan</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- AKTIVITAS 1: CORET DAN HITUNG                                         -->
+    <!-- ===================================================================== -->
+    <section id="activity1Section" aria-label="Aktivitas 1: Coret dan Hitung" class="space-y-6 animate-pop-in">
+      <!-- Kartu Judul & Langkah Singkat -->
+      <div class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-orange-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold border border-orange-300 mb-1.5">
+              Aktivitas 1 • Pengurangan dengan 16 Kancing
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">
+              Coret dan Hitung
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              16 kancing tersusun dalam <strong>2 baris (8 di atas, 8 di bawah)</strong>. Ketuk kancing untuk mencoret/mengambil sesuai soal, lalu hitung sisanya!
+            </p>
+          </div>
+
+          <!-- Ringkasan Cepat Kancing -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 shrink-0 bg-amber-50 p-3 rounded-2xl border-2 border-amber-200 text-center">
+            <div>
+              <div class="text-[11px] font-extrabold text-slate-500 uppercase">Awal</div>
+              <div class="font-display text-xl sm:text-2xl font-bold text-slate-800">16</div>
+            </div>
+            <div>
+              <div class="text-[11px] font-extrabold text-rose-600 uppercase">Dicoret</div>
+              <div id="crossedCountDisplay" class="font-display text-xl sm:text-2xl font-bold text-rose-600">0</div>
+            </div>
+            <div>
+              <div class="text-[11px] font-extrabold text-emerald-700 uppercase">Sisa</div>
+              <div id="remainingCountDisplay" class="font-display text-xl sm:text-2xl font-bold text-emerald-700">16</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pilihan Soal Modul & Soal Acak -->
+        <div class="mt-4 pt-4 border-t border-orange-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mr-1">Pilih Soal:</span>
+            <button
+              type="button"
+              id="presetBtn-7"
+              onclick="choosePresetQuestion(7)"
+              class="btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-sm sm:text-base border-2"
+            >
+              16 − 7 =
+            </button>
+            <button
+              type="button"
+              id="presetBtn-9"
+              onclick="choosePresetQuestion(9)"
+              class="btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-sm sm:text-base border-2"
+            >
+              16 − 9 =
+            </button>
+            <button
+              type="button"
+              id="presetBtn-12"
+              onclick="choosePresetQuestion(12)"
+              class="btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-sm sm:text-base border-2"
+            >
+              16 − 12 =
+            </button>
+            <button
+              type="button"
+              onclick="generateRandomQuestion()"
+              class="btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-sm sm:text-base bg-purple-100 hover:bg-purple-200 text-purple-900 border-2 border-purple-300 shadow-[0_3px_0_0_#C084FC]"
+            >
+              🎲 Soal Acak
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="resetButtonsOnly()"
+            class="btn-3d px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold text-sm border-2 border-slate-300 shadow-[0_3px_0_0_#CBD5E1]"
+          >
+            ↺ Bersihkan Coretan
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Utama Aktivitas 1: Papan 16 Kancing (2 Baris x 8) + Jawaban & Tabel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Kolom Kiri (7/12): Susunan 16 Kancing dalam 2 Baris -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-6 border-2 border-amber-300 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-slate-800">
+                Papan Kancing (2 Baris × 8 Kancing)
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Soal aktif: <strong id="activeQuestionLabel" class="text-orange-700 font-display text-base sm:text-lg">16 − 7 = ...</strong>
+              </p>
+            </div>
+            <span id="targetProgressBadge" class="px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200 text-xs font-extrabold">
+              Coret 7 kancing (0/7)
+            </span>
+          </div>
+
+          <!-- Area 2 Baris Kancing -->
+          <div class="bg-gradient-to-b from-amber-50 to-orange-50/70 rounded-2xl p-3 sm:p-5 border-2 border-dashed border-amber-300 space-y-4">
+            <!-- Baris 1 (8 Kancing Atas) -->
+            <div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 mb-2">
+                Baris Atas (8 Kancing)
+              </div>
+              <div id="rowTopButtons" class="grid grid-cols-4 sm:grid-cols-8 gap-2.5 sm:gap-3 justify-items-center">
+                <!-- Kancing 1-8 dirender oleh JS -->
+              </div>
+            </div>
+
+            <!-- Garis Pemisah Tipis Antar Baris -->
+            <div class="border-t-2 border-amber-200/80"></div>
+
+            <!-- Baris 2 (8 Kancing Bawah) -->
+            <div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 mb-2">
+                Baris Bawah (8 Kancing)
+              </div>
+              <div id="rowBottomButtons" class="grid grid-cols-4 sm:grid-cols-8 gap-2.5 sm:gap-3 justify-items-center">
+                <!-- Kancing 9-16 dirender oleh JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Bantu Coret Otomatis Sesuai Soal -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+            <span class="text-xs font-semibold text-slate-600">
+              Ketuk kancing satu per satu, atau gunakan bantuan:
+            </span>
+            <button
+              type="button"
+              onclick="autoCrossForCurrentQuestion()"
+              class="btn-3d px-3.5 py-2 rounded-xl bg-amber-200 hover:bg-amber-300 text-amber-950 font-display font-bold text-xs sm:text-sm border border-amber-400"
+            >
+              ✂️ Coret Sesuai Soal
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan (5/12): Cek Jawaban Kalimat & Sisa + Tabel -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Kotak Isian Kalimat Pengurangan & Sisa -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-orange-200 shadow-sm">
+            <h3 class="font-display text-lg sm:text-xl font-bold text-slate-800 mb-1">
+              Tulis Kalimat &amp; Hitung Sisa
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mb-3">
+              Isi sisa kancing dan tulis kalimat pengurangan lengkap (contoh: <code class="bg-orange-50 px-1.5 py-0.5 rounded font-bold text-orange-800">16 - 7 = 9</code>).
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+              <div class="sm:col-span-2">
+                <label for="inputSubtractionSentence" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1">
+                  Kalimat Pengurangan
+                </label>
+                <input
+                  id="inputSubtractionSentence"
+                  type="text"
+                  placeholder="Contoh: 16 - 7 = 9"
+                  class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-300 focus:border-orange-500 focus:outline-none font-display text-base sm:text-lg font-bold text-slate-800"
+                />
+              </div>
+
+              <div>
+                <label for="inputRemainingAnswer" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1">
+                  Sisa Kancing
+                </label>
+                <input
+                  id="inputRemainingAnswer"
+                  type="number"
+                  min="0"
+                  max="16"
+                  placeholder="?"
+                  class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-300 focus:border-orange-500 focus:outline-none font-display text-base sm:text-lg font-bold text-center text-emerald-700"
+                />
+              </div>
+            </div>
+
+            <!-- Umpan Balik Aktivitas 1 -->
+            <div id="act1FeedbackBox" class="hidden rounded-2xl p-3 text-xs sm:text-sm font-bold mb-3 border-2"></div>
+
+            <button
+              type="button"
+              onclick="checkAndRecordAct1()"
+              class="btn-3d w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-base border-2 border-emerald-800 shadow-[0_4px_0_0_#065F46] flex items-center justify-center gap-2"
+            >
+              <span>✓ Cek Jawaban &amp; Catat ke Tabel</span>
+            </button>
+          </div>
+
+          <!-- Tabel Hasil: Kalimat | Sisa -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-orange-300 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-display text-lg font-bold text-slate-800">
+                  Tabel Hasil Coret &amp; Hitung
+                </h3>
+                <p class="text-xs text-slate-500">Kalimat pengurangan lengkap dan sisa kancing</p>
+              </div>
+              <button
+                type="button"
+                onclick="clearAct1Table()"
+                class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-200"
+              >
+                Reset Tabel
+              </button>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border-2 border-orange-600">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-orange-600 text-white font-display text-sm sm:text-base">
+                    <th class="py-2.5 px-3.5 border-r border-orange-500 w-2/3">Kalimat</th>
+                    <th class="py-2.5 px-3.5 w-1/3 text-center">Sisa</th>
+                  </tr>
+                </thead>
+                <tbody id="act1TableBody" class="divide-y divide-slate-200 text-sm sm:text-base font-bold text-slate-800">
+                  <!-- Baris tabel diisi oleh JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- AKTIVITAS 2: KELUARGA BILANGAN                                        -->
+    <!-- ===================================================================== -->
+    <section id="activity2Section" aria-label="Aktivitas 2: Keluarga Bilangan" class="hidden space-y-6 animate-pop-in">
+      <!-- Kartu Judul & Pemilihan Set Kartu Bilangan -->
+      <div class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-teal-200 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-extrabold border border-teal-300 mb-1.5">
+              Aktivitas 2 • Hubungan Penjumlahan &amp; Pengurangan
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">
+              Keluarga Bilangan
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Gunakan <strong>tiga kartu bilangan</strong> ini untuk menyusun <strong>2 kalimat penjumlahan</strong> dan <strong>2 kalimat pengurangan</strong> yang saling berhubungan!
+            </p>
+          </div>
+
+          <!-- Tombol Set Kartu (5, 8, 13 sebagai utama, plus opsi set lain & acak) -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              id="setBtn-main"
+              onclick="selectNumberFamilySet('main')"
+              class="btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm border-2"
+            >
+              Kartu 5, 8, 13
+            </button>
+            <button
+              type="button"
+              id="setBtn-alt1"
+              onclick="selectNumberFamilySet('alt1')"
+              class="btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm border-2"
+            >
+              Kartu 6, 7, 13
+            </button>
+            <button
+              type="button"
+              id="setBtn-alt2"
+              onclick="selectNumberFamilySet('alt2')"
+              class="btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm border-2"
+            >
+              Kartu 4, 9, 13
+            </button>
+            <button
+              type="button"
+              onclick="shuffleNumberFamily()"
+              class="btn-3d px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-display font-bold text-xs sm:text-sm border-2 border-amber-300 shadow-[0_3px_0_0_#FBBF24]"
+            >
+              🔀 Acak
+            </button>
+          </div>
+        </div>
+
+        <!-- Tampilan 3 Kartu Bilangan Besar -->
+        <div class="mt-5 bg-gradient-to-r from-teal-50 via-emerald-50 to-cyan-50 rounded-2xl p-4 sm:p-5 border-2 border-teal-200">
+          <div class="text-center text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-3">
+            Tiga Kartu Bilangan Keluarga
+          </div>
+          <div id="familyCardsContainer" class="flex flex-wrap items-center justify-center gap-4 sm:gap-7">
+            <!-- 3 kartu bilangan dirender oleh JS -->
+          </div>
+          <p id="familyTipText" class="mt-3 text-center text-xs sm:text-sm font-semibold text-teal-900">
+            Petunjuk: Dua bilangan kecil (<strong>5</strong> dan <strong>8</strong>) jika dijumlahkan menjadi bilangan terbesar (<strong>13</strong>)!
+          </p>
+        </div>
+      </div>
+
+      <!-- Tabel / Form Penyusunan 2 Kalimat Penjumlahan & 2 Kalimat Pengurangan -->
+      <div class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-teal-300 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-display text-xl font-bold text-slate-800">
+              Susun 4 Kalimat Keluarga Bilangan
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Isi 2 kalimat <strong>Penjumlahan</strong> dan 2 kalimat <strong>Pengurangan</strong> (boleh ketik bebas seperti <code class="bg-teal-50 px-1.5 py-0.5 rounded font-bold text-teal-800">5 + 8 = 13</code> atau klik tombol kartu bantu).
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="clearFamilyInputs()"
+            class="btn-3d px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold text-xs sm:text-sm border-2 border-slate-300 shadow-[0_3px_0_0_#CBD5E1]"
+          >
+            🔄 Kosongkan Isian
+          </button>
+        </div>
+
+        <!-- Baris Kartu Cepat untuk Membantu Mengetik ke Input Terakhir Diklik -->
+        <div class="mb-4 bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-600">
+            Klik cepat ke kotak isian aktif (<span id="activeInputTargetLabel" class="text-teal-700">Penjumlahan 1</span>):
+          </span>
+          <div id="quickInsertButtons" class="flex flex-wrap items-center gap-2">
+            <!-- Tombol angka & simbol (+, -, =) dirender oleh JS -->
+          </div>
+        </div>
+
+        <!-- Grid Penjumlahan & Pengurangan (Sesuai Struktur Halaman 29-30) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Kolom Penjumlahan (2 Kalimat) -->
+          <div class="rounded-2xl border-2 border-teal-600 overflow-hidden bg-teal-50/30">
+            <div class="bg-teal-700 text-white font-display font-bold text-base sm:text-lg py-2.5 px-4">
+              ➕ Penjumlahan (2 Kalimat)
+            </div>
+            <div class="p-4 space-y-3.5">
+              <!-- Penjumlahan 1 -->
+              <div class="bg-white rounded-2xl p-3 border-2 border-teal-200">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="addEq1" class="text-xs font-extrabold uppercase tracking-wider text-teal-800">
+                    Kalimat Penjumlahan 1
+                  </label>
+                  <span id="badgeAdd1" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">
+                    Belum dicek
+                  </span>
+                </div>
+                <input
+                  id="addEq1"
+                  type="text"
+                  onfocus="setActiveFamilyInput('addEq1', 'Penjumlahan 1')"
+                  placeholder="Contoh: 5 + 8 = 13"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-teal-500 focus:outline-none font-display text-lg font-bold text-slate-800"
+                />
+                <p id="msgAdd1" class="mt-1.5 text-xs font-bold hidden"></p>
+              </div>
+
+              <!-- Penjumlahan 2 -->
+              <div class="bg-white rounded-2xl p-3 border-2 border-teal-200">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="addEq2" class="text-xs font-extrabold uppercase tracking-wider text-teal-800">
+                    Kalimat Penjumlahan 2
+                  </label>
+                  <span id="badgeAdd2" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">
+                    Belum dicek
+                  </span>
+                </div>
+                <input
+                  id="addEq2"
+                  type="text"
+                  onfocus="setActiveFamilyInput('addEq2', 'Penjumlahan 2')"
+                  placeholder="Contoh: 8 + 5 = 13"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-teal-500 focus:outline-none font-display text-lg font-bold text-slate-800"
+                />
+                <p id="msgAdd2" class="mt-1.5 text-xs font-bold hidden"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Pengurangan (2 Kalimat) -->
+          <div class="rounded-2xl border-2 border-orange-600 overflow-hidden bg-orange-50/30">
+            <div class="bg-orange-600 text-white font-display font-bold text-base sm:text-lg py-2.5 px-4">
+              ➖ Pengurangan (2 Kalimat)
+            </div>
+            <div class="p-4 space-y-3.5">
+              <!-- Pengurangan 1 -->
+              <div class="bg-white rounded-2xl p-3 border-2 border-orange-200">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="subEq1" class="text-xs font-extrabold uppercase tracking-wider text-orange-800">
+                    Kalimat Pengurangan 1
+                  </label>
+                  <span id="badgeSub1" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">
+                    Belum dicek
+                  </span>
+                </div>
+                <input
+                  id="subEq1"
+                  type="text"
+                  onfocus="setActiveFamilyInput('subEq1', 'Pengurangan 1')"
+                  placeholder="Contoh: 13 - 5 = 8"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-orange-500 focus:outline-none font-display text-lg font-bold text-slate-800"
+                />
+                <p id="msgSub1" class="mt-1.5 text-xs font-bold hidden"></p>
+              </div>
+
+              <!-- Pengurangan 2 -->
+              <div class="bg-white rounded-2xl p-3 border-2 border-orange-200">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="subEq2" class="text-xs font-extrabold uppercase tracking-wider text-orange-800">
+                    Kalimat Pengurangan 2
+                  </label>
+                  <span id="badgeSub2" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">
+                    Belum dicek
+                  </span>
+                </div>
+                <input
+                  id="subEq2"
+                  type="text"
+                  onfocus="setActiveFamilyInput('subEq2', 'Pengurangan 2')"
+                  placeholder="Contoh: 13 - 8 = 5"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-orange-500 focus:outline-none font-display text-lg font-bold text-slate-800"
+                />
+                <p id="msgSub2" class="mt-1.5 text-xs font-bold hidden"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Umpan Balik Keseluruhan Aktivitas 2 & Tombol Periksa -->
+        <div id="act2OverallFeedback" class="hidden mt-4 rounded-2xl p-4 text-xs sm:text-sm font-bold border-2"></div>
+
+        <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p class="text-xs text-slate-600">
+            <strong>Umpan balik:</strong> Peserta didik dinyatakan berhasil apabila keempat kalimat ditulis dengan benar dan saling berhubungan.
+          </p>
+          <button
+            type="button"
+            onclick="checkFamilyEquations()"
+            class="btn-3d w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-base border-2 border-teal-800 shadow-[0_4px_0_0_#115E59] shrink-0"
+          >
+            ✓ Periksa Keempat Kalimat
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full bg-white/85 border-t border-orange-200 py-4 px-4 text-center text-xs sm:text-sm text-slate-600">
+    F. Aktivitas Interaktif • E-Modul Aljabar Kelas I SD/MI (Halaman 29)
+  </footer>
+
+  <script>
+    /* =========================================================================
+       DATA & STATE AKTIVITAS 1: CORET DAN HITUNG (16 KANCING: 2 BARIS x 8)
+       ========================================================================= */
+    const TOTAL_BUTTONS = 16;
+    const BUTTON_COLORS = [
+      'bg-rose-500 border-rose-700 text-white',
+      'bg-amber-400 border-amber-600 text-slate-900',
+      'bg-sky-500 border-sky-700 text-white',
+      'bg-emerald-500 border-emerald-700 text-white',
+      'bg-purple-500 border-purple-700 text-white',
+      'bg-orange-500 border-orange-700 text-white',
+      'bg-teal-500 border-teal-700 text-white',
+      'bg-pink-500 border-pink-700 text-white'
+    ];
+
+    const stateAct1 = {
+      subtrahend: 7, // Soal awal dari tabel modul: 16 - 7 =
+      crossedIds: new Set(),
+      tableRows: [
+        { sentence: '16 - 7 =', remaining: '.......' },
+        { sentence: '16 - 9 =', remaining: '.......' },
+        { sentence: '16 - 12 =', remaining: '.......' }
+      ]
+    };
+
+    function selectActivity(actNum) {
+      const sec1 = document.getElementById('activity1Section');
+      const sec2 = document.getElementById('activity2Section');
+      const nav1 = document.getElementById('navAct1');
+      const nav2 = document.getElementById('navAct2');
+
+      if (actNum === 1) {
+        sec1.classList.remove('hidden');
+        sec2.classList.add('hidden');
+        nav1.className = 'btn-3d px-3 sm:px-5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-center border-2 bg-orange-500 text-white border-orange-700 shadow-[0_4px_0_0_#9A3412]';
+        nav2.className = 'btn-3d px-3 sm:px-5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-center border-2 bg-white text-slate-700 hover:bg-orange-50 border-orange-300 shadow-[0_4px_0_0_#FDBA74]';
+      } else {
+        sec1.classList.add('hidden');
+        sec2.classList.remove('hidden');
+        nav2.className = 'btn-3d px-3 sm:px-5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-center border-2 bg-teal-600 text-white border-teal-800 shadow-[0_4px_0_0_#115E59]';
+        nav1.className = 'btn-3d px-3 sm:px-5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-center border-2 bg-white text-slate-700 hover:bg-orange-50 border-orange-300 shadow-[0_4px_0_0_#FDBA74]';
+      }
+    }
+
+    function choosePresetQuestion(subVal) {
+      stateAct1.subtrahend = subVal;
+      stateAct1.crossedIds.clear();
+      document.getElementById('inputSubtractionSentence').value = '';
+      document.getElementById('inputRemainingAnswer').value = '';
+      hideAct1Feedback();
+      renderAct1();
+    }
+
+    function generateRandomQuestion() {
+      // Pilih bilangan pengurang antara 2 sampai 14 agar selalu ada sisa dan aksi ambil
+      const candidates = [];
+      for (let i = 2; i <= 14; i++) {
+        if (i !== stateAct1.subtrahend) candidates.push(i);
+      }
+      const nextSub = candidates[Math.floor(Math.random() * candidates.length)];
+      choosePresetQuestion(nextSub);
+    }
+
+    function resetButtonsOnly() {
+      stateAct1.crossedIds.clear();
+      hideAct1Feedback();
+      renderAct1();
+    }
+
+    function toggleButtonPiece(index) {
+      if (stateAct1.crossedIds.has(index)) {
+        stateAct1.crossedIds.delete(index);
+      } else {
+        stateAct1.crossedIds.add(index);
+      }
+      hideAct1Feedback();
+      renderAct1();
+    }
+
+    function autoCrossForCurrentQuestion() {
+      stateAct1.crossedIds.clear();
+      for (let i = 0; i < stateAct1.subtrahend; i++) {
+        stateAct1.crossedIds.add(i);
+      }
+      const expectedRem = TOTAL_BUTTONS - stateAct1.subtrahend;
+      document.getElementById('inputRemainingAnswer').value = String(expectedRem);
+      document.getElementById('inputSubtractionSentence').value = `${TOTAL_BUTTONS} - ${stateAct1.subtrahend} = ${expectedRem}`;
+      hideAct1Feedback();
+      renderAct1();
+    }
+
+    function showAct1Feedback(type, text) {
+      const box = document.getElementById('act1FeedbackBox');
+      box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-rose-50', 'text-rose-900', 'border-rose-300', 'bg-amber-50', 'text-amber-900', 'border-amber-300');
+      if (type === 'success') {
+        box.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+      } else if (type === 'error') {
+        box.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-300');
+      } else {
+        box.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+      }
+      box.textContent = text;
+    }
+
+    function hideAct1Feedback() {
+      const box = document.getElementById('act1FeedbackBox');
+      box.classList.add('hidden');
+      box.textContent = '';
+    }
+
+    function checkAndRecordAct1() {
+      const crossedCount = stateAct1.crossedIds.size;
+      const expectedRemaining = TOTAL_BUTTONS - stateAct1.subtrahend;
+      const rawSentence = document.getElementById('inputSubtractionSentence').value.trim();
+      const rawRem = document.getElementById('inputRemainingAnswer').value.trim();
+
+      if (crossedCount !== stateAct1.subtrahend) {
+        showAct1Feedback(
+          'error',
+          `Untuk soal 16 − ${stateAct1.subtrahend}, kamu baru mencoret ${crossedCount} kancing. Coret ${stateAct1.subtrahend} kancing dulu ya!`
+        );
+        return;
+      }
+
+      if (rawRem === '' || Number(rawRem) !== expectedRemaining) {
+        showAct1Feedback(
+          'error',
+          `Hitung kembali kancing yang tidak dicoret! Dari 16 kancing diambil ${stateAct1.subtrahend}, sisanya adalah ${expectedRemaining}.`
+        );
+        return;
+      }
+
+      // Normalisasi tanda minus (mendukung '-' maupun '−') dan spasi
+      const normalized = rawSentence.replace(/−/g, '-').replace(/\s+/g, '');
+      const validPatterns = [
+        `${TOTAL_BUTTONS}-${stateAct1.subtrahend}=${expectedRemaining}`,
+        `${TOTAL_BUTTONS}-${stateAct1.subtrahend}=`
+      ];
+
+      if (!rawSentence || !validPatterns.includes(normalized)) {
+        showAct1Feedback(
+          'warning',
+          `Tuliskan kalimat pengurangannya dengan tepat, misalnya: ${TOTAL_BUTTONS} - ${stateAct1.subtrahend} = ${expectedRemaining}`
+        );
+        return;
+      }
+
+      const finalSentence = `${TOTAL_BUTTONS} - ${stateAct1.subtrahend} = ${expectedRemaining}`;
+
+      // Perbarui baris preset yang cocok jika ada, atau isi baris kosong pertama, atau tambah baris baru
+      const presetIdx = stateAct1.tableRows.findIndex(
+        r => r.sentence.replace(/\s+/g, '') === `${TOTAL_BUTTONS}-${stateAct1.subtrahend}=`
+      );
+
+      if (presetIdx !== -1) {
+        stateAct1.tableRows[presetIdx] = {
+          sentence: finalSentence,
+          remaining: String(expectedRemaining)
+        };
+      } else {
+        const emptyIdx = stateAct1.tableRows.findIndex(r => r.remaining === '.......');
+        if (emptyIdx !== -1) {
+          stateAct1.tableRows[emptyIdx] = {
+            sentence: finalSentence,
+            remaining: String(expectedRemaining)
+          };
+        } else {
+          stateAct1.tableRows.push({
+            sentence: finalSentence,
+            remaining: String(expectedRemaining)
+          });
+        }
+      }
+
+      renderAct1Table();
+      showAct1Feedback(
+        'success',
+        `Hebat! Kamu mengambil ${stateAct1.subtrahend} kancing, sisanya ${expectedRemaining}, dan kalimat "${finalSentence}" sudah tercatat di tabel.`
+      );
+    }
+
+    function clearAct1Table() {
+      stateAct1.tableRows = [
+        { sentence: '16 - 7 =', remaining: '.......' },
+        { sentence: '16 - 9 =', remaining: '.......' },
+        { sentence: '16 - 12 =', remaining: '.......' }
+      ];
+      renderAct1Table();
+      hideAct1Feedback();
+    }
+
+    function renderButtonGrid() {
+      const topContainer = document.getElementById('rowTopButtons');
+      const bottomContainer = document.getElementById('rowBottomButtons');
+      topContainer.innerHTML = '';
+      bottomContainer.innerHTML = '';
+
+      for (let i = 0; i < TOTAL_BUTTONS; i++) {
+        const isCrossed = stateAct1.crossedIds.has(i);
+        const colorStyle = BUTTON_COLORS[i % BUTTON_COLORS.length];
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => toggleButtonPiece(i);
+        btn.setAttribute('aria-pressed', String(isCrossed));
+        btn.setAttribute('aria-label', `Kancing ke-${i + 1}${isCrossed ? ', sudah dicoret' : ''}`);
+        btn.className = [
+          'button-piece w-12 h-12 sm:w-13 sm:h-13 rounded-full border-b-4 flex items-center justify-center shadow-md cursor-pointer select-none',
+          colorStyle,
+          isCrossed ? 'crossed' : ''
+        ].join(' ');
+
+        // Lubang kancing jahit di tengah
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-full border-2 border-white/60 flex items-center justify-center pointer-events-none">
+            <span class="grid grid-cols-2 gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-white/90"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-white/90"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-white/90"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-white/90"></span>
+            </span>
+          </span>
+        `;
+
+        if (i < 8) {
+          topContainer.appendChild(btn);
+        } else {
+          bottomContainer.appendChild(btn);
+        }
+      }
+    }
+
+    function renderAct1Table() {
+      const tbody = document.getElementById('act1TableBody');
+      tbody.innerHTML = '';
+
+      stateAct1.tableRows.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = idx % 2 === 1 ? 'bg-orange-50/50' : 'bg-white';
+
+        const tdSentence = document.createElement('td');
+        tdSentence.className = 'py-2.5 px-3.5 border-r border-slate-200 font-display text-slate-800';
+        tdSentence.textContent = row.sentence;
+
+        const tdRem = document.createElement('td');
+        tdRem.className = 'py-2.5 px-3.5 text-center font-display text-emerald-700';
+        tdRem.textContent = row.remaining;
+
+        tr.appendChild(tdSentence);
+        tr.appendChild(tdRem);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAct1() {
+      const crossedCount = stateAct1.crossedIds.size;
+      const remainingCount = TOTAL_BUTTONS - crossedCount;
+
+      document.getElementById('crossedCountDisplay').textContent = String(crossedCount);
+      document.getElementById('remainingCountDisplay').textContent = String(remainingCount);
+      document.getElementById('activeQuestionLabel').textContent = `16 − ${stateAct1.subtrahend} = ...`;
+
+      const progBadge = document.getElementById('targetProgressBadge');
+      progBadge.textContent = `Coret ${stateAct1.subtrahend} kancing (${crossedCount}/${stateAct1.subtrahend})`;
+      if (crossedCount === stateAct1.subtrahend) {
+        progBadge.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-extrabold';
+      } else {
+        progBadge.className = 'px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200 text-xs font-extrabold';
+      }
+
+      // Highlight tombol soal aktif
+      [7, 9, 12].forEach(val => {
+        const btn = document.getElementById(`presetBtn-${val}`);
+        if (!btn) return;
+        if (stateAct1.subtrahend === val) {
+          btn.className = 'btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-sm sm:text-base border-2 bg-orange-500 text-white border-orange-700 shadow-[0_3px_0_0_#9A3412]';
+        } else {
+          btn.className = 'btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-sm sm:text-base border-2 bg-white hover:bg-orange-50 text-slate-700 border-orange-300 shadow-[0_3px_0_0_#FDBA74]';
+        }
+      });
+
+      renderButtonGrid();
+      renderAct1Table();
+    }
+
+    /* =========================================================================
+       DATA & STATE AKTIVITAS 2: KELUARGA BILANGAN (5, 8, 13 + SET LAIN)
+       ========================================================================= */
+    const FAMILY_SETS = {
+      main: [5, 8, 13],
+      alt1: [6, 7, 13],
+      alt2: [4, 9, 13]
+    };
+
+    const stateAct2 = {
+      setKey: 'main',
+      cards: [5, 8, 13],
+      activeInputId: 'addEq1',
+      activeInputLabel: 'Penjumlahan 1'
+    };
+
+    function selectNumberFamilySet(key) {
+      stateAct2.setKey = key;
+      stateAct2.cards = [...FAMILY_SETS[key]];
+      clearFamilyInputs();
+      renderAct2();
+    }
+
+    function shuffleNumberFamily() {
+      const copy = [...stateAct2.cards];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      // Pastikan urutan berubah jika memungkinkan
+      if (copy.every((val, idx) => val === stateAct2.cards[idx]) && copy.length > 1) {
+        copy.reverse();
+      }
+      stateAct2.cards = copy;
+      renderAct2();
+    }
+
+    function setActiveFamilyInput(inputId, label) {
+      stateAct2.activeInputId = inputId;
+      stateAct2.activeInputLabel = label;
+      document.getElementById('activeInputTargetLabel').textContent = label;
+    }
+
+    function insertTokenToActiveInput(token) {
+      const el = document.getElementById(stateAct2.activeInputId);
+      if (!el) return;
+      const current = el.value.trim();
+      el.value = current ? `${current} ${token}` : String(token);
+      el.focus();
+    }
+
+    function clearFamilyInputs() {
+      ['addEq1', 'addEq2', 'subEq1', 'subEq2'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      ['badgeAdd1', 'badgeAdd2', 'badgeSub1', 'badgeSub2'].forEach(id => {
+        const b = document.getElementById(id);
+        b.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500';
+        b.textContent = 'Belum dicek';
+      });
+      ['msgAdd1', 'msgAdd2', 'msgSub1', 'msgSub2'].forEach(id => {
+        const m = document.getElementById(id);
+        m.classList.add('hidden');
+        m.textContent = '';
+      });
+      const overall = document.getElementById('act2OverallFeedback');
+      overall.classList.add('hidden');
+      overall.textContent = '';
+    }
+
+    function parseEquation(rawStr, operator) {
+      const cleaned = rawStr.replace(/−/g, '-').replace(/\s+/g, '');
+      const parts = cleaned.split('=');
+      if (parts.length !== 2) return null;
+
+      const leftSide = parts[0];
+      const rightVal = Number(parts[1]);
+      if (!Number.isInteger(rightVal)) return null;
+
+      const ops = leftSide.split(operator);
+      if (ops.length !== 2) return null;
+
+      const a = Number(ops[0]);
+      const b = Number(ops[1]);
+      if (!Number.isInteger(a) || !Number.isInteger(b)) return null;
+
+      return { a, b, c: rightVal };
+    }
+
+    function sameTriple(triple, allowedSet) {
+      if (!triple) return false;
+      const nums = [triple.a, triple.b, triple.c].sort((x, y) => x - y);
+      const expected = [...allowedSet].sort((x, y) => x - y);
+      return nums.length === 3 && nums[0] === expected[0] && nums[1] === expected[1] && nums[2] === expected[2];
+    }
+
+    function setRowStatus(badgeId, msgId, isOk, message) {
+      const badge = document.getElementById(badgeId);
+      const msg = document.getElementById(msgId);
+
+      badge.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full';
+      msg.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+
+      if (isOk) {
+        badge.classList.add('bg-emerald-100', 'text-emerald-800');
+        badge.textContent = '✓ Benar';
+        msg.classList.add('text-emerald-700');
+      } else {
+        badge.classList.add('bg-rose-100', 'text-rose-800');
+        badge.textContent = '✗ Cek Lagi';
+        msg.classList.add('text-rose-700');
+      }
+      msg.textContent = message;
+    }
+
+    function checkFamilyEquations() {
+      const family = [...stateAct2.cards].sort((x, y) => x - y);
+      const [small1, small2, big] = family;
+
+      const rawAdd1 = document.getElementById('addEq1').value;
+      const rawAdd2 = document.getElementById('addEq2').value;
+      const rawSub1 = document.getElementById('subEq1').value;
+      const rawSub2 = document.getElementById('subEq2').value;
+
+      const pAdd1 = parseEquation(rawAdd1, '+');
+      const pAdd2 = parseEquation(rawAdd2, '+');
+      const pSub1 = parseEquation(rawSub1, '-');
+      const pSub2 = parseEquation(rawSub2, '-');
+
+      let okCount = 0;
+
+      // Cek Penjumlahan 1
+      const add1Valid = pAdd1 && sameTriple(pAdd1, family) && (pAdd1.a + pAdd1.b === pAdd1.c);
+      if (add1Valid) {
+        okCount++;
+        setRowStatus('badgeAdd1', 'msgAdd1', true, `Tepat! ${pAdd1.a} + ${pAdd1.b} memang sama dengan ${pAdd1.c}.`);
+      } else {
+        setRowStatus('badgeAdd1', 'msgAdd1', false, `Gunakan kartu ${family.join(', ')} untuk penjumlahan benar, misal ${small1} + ${small2} = ${big}.`);
+      }
+
+      // Cek Penjumlahan 2 (harus berbeda dari Penjumlahan 1 jika keduanya benar secara matematika)
+      const add2MathOk = pAdd2 && sameTriple(pAdd2, family) && (pAdd2.a + pAdd2.b === pAdd2.c);
+      const add2Different = add1Valid && add2MathOk && !(pAdd2.a === pAdd1.a && pAdd2.b === pAdd1.b);
+      if (add2MathOk && (add2Different || !add1Valid)) {
+        okCount++;
+        setRowStatus('badgeAdd2', 'msgAdd2', true, `Bagus! Kalimat penjumlahan kedua (${pAdd2.a} + ${pAdd2.b} = ${pAdd2.c}) benar.`);
+      } else if (add2MathOk && !add2Different) {
+        setRowStatus('badgeAdd2', 'msgAdd2', false, `Coba tukar urutan penjumlahannya agar berbeda dari Penjumlahan 1, misalnya ${small2} + ${small1} = ${big}.`);
+      } else {
+        setRowStatus('badgeAdd2', 'msgAdd2', false, `Pastikan menggunakan bilangan ${family.join(', ')} dengan tanda + dan = yang benar.`);
+      }
+
+      // Cek Pengurangan 1
+      const sub1Valid = pSub1 && sameTriple(pSub1, family) && (pSub1.a - pSub1.b === pSub1.c);
+      if (sub1Valid) {
+        okCount++;
+        setRowStatus('badgeSub1', 'msgSub1', true, `Tepat! ${pSub1.a} − ${pSub1.b} memang sama dengan ${pSub1.c}.`);
+      } else {
+        setRowStatus('badgeSub1', 'msgSub1', false, `Mulailah dari bilangan terbesar (${big}), misalnya ${big} - ${small1} = ${small2}.`);
+      }
+
+      // Cek Pengurangan 2 (harus berbeda dari Pengurangan 1)
+      const sub2MathOk = pSub2 && sameTriple(pSub2, family) && (pSub2.a - pSub2.b === pSub2.c);
+      const sub2Different = sub1Valid && sub2MathOk && !(pSub2.a === pSub1.a && pSub2.b === pSub1.b);
+      if (sub2MathOk && (sub2Different || !sub1Valid)) {
+        okCount++;
+        setRowStatus('badgeSub2', 'msgSub2', true, `Hebat! Kalimat pengurangan kedua (${pSub2.a} − ${pSub2.b} = ${pSub2.c}) benar.`);
+      } else if (sub2MathOk && !sub2Different) {
+        setRowStatus('badgeSub2', 'msgSub2', false, `Buat kalimat pengurangan kedua yang berbeda, misalnya ${big} - ${small2} = ${small1}.`);
+      } else {
+        setRowStatus('badgeSub2', 'msgSub2', false, `Gunakan kartu ${family.join(', ')} untuk pengurangan benar, misal ${big} - ${small2} = ${small1}.`);
+      }
+
+      const overall = document.getElementById('act2OverallFeedback');
+      overall.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-amber-50', 'text-amber-900', 'border-amber-300');
+
+      if (okCount === 4) {
+        overall.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+        overall.textContent = `🎉 Luar biasa! Keempat kalimat keluarga bilangan (${family.join(', ')}) sudah benar dan saling berhubungan!`;
+      } else {
+        overall.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+        overall.textContent = `Kamu sudah menyelesaikan ${okCount} dari 4 kalimat dengan tepat. Perbaiki bagian yang bertanda "Cek Lagi" ya!`;
+      }
+    }
+
+    function renderAct2() {
+      const sorted = [...stateAct2.cards].sort((x, y) => x - y);
+      const [s1, s2, b] = sorted;
+
+      document.getElementById('familyTipText').innerHTML =
+        `Petunjuk: Dua bilangan kecil (<strong>${s1}</strong> dan <strong>${s2}</strong>) jika dijumlahkan menjadi bilangan terbesar (<strong>${b}</strong>)!`;
+
+      // Render 3 kartu bilangan besar
+      const container = document.getElementById('familyCardsContainer');
+      container.innerHTML = '';
+
+      const cardColors = [
+        'from-teal-500 to-emerald-600 border-teal-800 shadow-[0_6px_0_0_#115E59]',
+        'from-orange-400 to-amber-500 border-orange-700 shadow-[0_6px_0_0_#9A3412]',
+        'from-sky-500 to-indigo-600 border-sky-800 shadow-[0_6px_0_0_#1E40AF]'
+      ];
+
+      stateAct2.cards.forEach((num, idx) => {
+        const cardEl = document.createElement('button');
+        cardEl.type = 'button';
+        cardEl.onclick = () => insertTokenToActiveInput(num);
+        cardEl.title = `Klik untuk memasukkan angka ${num}`;
+        cardEl.className = `btn-3d w-24 h-28 sm:w-28 sm:h-32 rounded-3xl bg-gradient-to-br ${cardColors[idx % cardColors.length]} text-white border-2 flex flex-col items-center justify-center cursor-pointer select-none`;
+        cardEl.innerHTML = `
+          <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-85 mb-0.5">Kartu</span>
+          <span class="font-display text-4xl sm:text-5xl font-bold leading-none">${num}</span>
+        `;
+        container.appendChild(cardEl);
+      });
+
+      // Render tombol sisip cepat (angka keluarga + simbol +, -, =)
+      const quickContainer = document.getElementById('quickInsertButtons');
+      quickContainer.innerHTML = '';
+      const tokens = [...stateAct2.cards, '+', '-', '='];
+
+      tokens.forEach(tok => {
+        const tBtn = document.createElement('button');
+        tBtn.type = 'button';
+        tBtn.onclick = () => insertTokenToActiveInput(tok);
+        tBtn.className = 'btn-3d px-3 py-1.5 rounded-xl bg-white hover:bg-teal-50 text-slate-800 font-display font-bold text-sm border-2 border-slate-300 shadow-[0_2px_0_0_#CBD5E1]';
+        tBtn.textContent = String(tok);
+        quickContainer.appendChild(tBtn);
+      });
+
+      // Highlight tombol set aktif
+      ['main', 'alt1', 'alt2'].forEach(k => {
+        const bEl = document.getElementById(`setBtn-${k}`);
+        if (!bEl) return;
+        if (stateAct2.setKey === k) {
+          bEl.className = 'btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm border-2 bg-teal-600 text-white border-teal-800 shadow-[0_3px_0_0_#115E59]';
+        } else {
+          bEl.className = 'btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm border-2 bg-white hover:bg-teal-50 text-slate-700 border-teal-300 shadow-[0_3px_0_0_#5EEAD4]';
+        }
+      });
+    }
+
+    /* =========================================================================
+       INISIALISASI HALAMAN
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAct1();
+      renderAct2();
+    });
+  </script>
+</body>
+</html>
